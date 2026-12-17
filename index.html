@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Axel: controlá Windows con gestos</title>
-<meta name="claude:search" content="Página de presentación de Axel, una aplicación para controlar Windows con gestos de las manos y la cara. Incluye una mano interactiva que muestra cada gesto y la guía de marca con logo y colores.">
+<meta name="claude:search" content="Página de presentación de Axel, una aplicación para controlar Windows con gestos de las manos y la cara. Incluye una mano animada que muestra cada gesto y su efecto, y un espacio para aportar ideas.">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light;--bg:#F3F2FF;--ink:#17133F;--card:#fff;--accent:#4B3DF0;--on:#fff;--pop:#FF6B4A}
@@ -33,6 +33,19 @@ textarea{width:100%;max-width:640px;font:inherit;padding:14px;border-radius:16px
 button.btn:disabled{opacity:.55;cursor:default;border:0;background:var(--accent);color:var(--on)}
 .sw{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
 .sw div{padding:60px 14px 14px;border-radius:16px;line-height:1.3;border:1px solid #8884}
+#pc{position:relative;height:130px;max-width:280px;margin:30px auto 0;border:4px solid var(--ink);border-radius:12px;overflow:hidden;text-align:left}
+#pc>div{position:absolute;transition:all .6s}
+#ico{left:30px;top:30px;font-size:34px;border-radius:8px;padding:0 4px}
+#cur{left:190px;top:80px;font-size:28px;color:#FF6B4A;rotate:-135deg}
+#win{left:110px;top:14px;width:130px;height:90px;background:var(--bg);border:2px solid var(--accent);border-radius:8px;overflow:hidden;padding:8px;opacity:0}
+#win i{display:block;height:8px;margin-bottom:12px;background:var(--accent);border-radius:4px;transition:all .6s}
+#hand{transform-origin:50% 100%;animation:sway 4s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-3deg)}to{transform:rotate(3deg) translateY(-5px)}}
+@media (prefers-reduced-motion:reduce){#hand{animation:none}}
+body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' fill='%234B3DF0' stroke='%234B3DF0' opacity='.16'%3E%3Cpath d='M40 200L70 130L60 70M70 130L110 55M70 130L140 90' fill='none'/%3E%3Ccircle cx='40' cy='200' r='5'/%3E%3Ccircle cx='70' cy='130' r='5'/%3E%3Ccircle cx='60' cy='70' r='4'/%3E%3Ccircle cx='110' cy='55' r='4'/%3E%3Ccircle cx='140' cy='90' r='4'/%3E%3Cpath d='M180 160l30 20-13 3-6 13z' stroke='none'/%3E%3C/svg%3E")}
+h2::before{content:'';display:block;width:44px;height:14px;margin-bottom:12px;background:radial-gradient(circle at 15px 7px,#FF6B4A 6px,transparent 7px),radial-gradient(circle at 31px 7px,var(--accent) 6px,transparent 7px)}
+.stage,textarea{box-shadow:0 16px 40px #4B3DF033}
+footer{margin-top:60px;border-top:3px dotted var(--accent);text-align:center}
 </style>
 </head>
 <body>
@@ -49,8 +62,9 @@ button.btn:disabled{opacity:.55;cursor:default;border:0;background:var(--accent)
 <p><a href="#ideas">Aportar una idea</a> · <a href="https://github.com/salas233/axel-1.0-" target="_blank" rel="noopener">Ver el código en GitHub</a></p>
 </div>
 <div class="stage">
+<div id="pc" aria-hidden="true"><div id="win"><i></i><i></i><i></i><i></i></div><div id="ico">📁</div><div id="cur">➤</div></div>
 <svg id="hand" viewBox="20 10 260 300" aria-hidden="true"></svg>
-<p id="what" aria-live="polite"></p>
+<p><b id="fing"></b><br><span id="what"></span><br><span id="res" style="color:var(--accent);font-weight:700"></span></p>
 <div class="chips" id="chips"></div>
 </div>
 </section>
@@ -66,39 +80,40 @@ button.btn:disabled{opacity:.55;cursor:default;border:0;background:var(--accent)
 <p>¿Qué gesto te gustaría usar o qué mejorarías? Escribilo y publicalo en GitHub (necesitás una cuenta).</p>
 <textarea id="idea" rows="4" aria-label="Tu idea" placeholder="Me gustaría que Axel…"></textarea>
 <p><a class="btn" id="send" href="https://github.com/salas233/axel-1.0-/issues/new" target="_blank" rel="noopener">Publicar idea en GitHub</a></p>
-<h2>La marca</h2>
-<p>El logo es una A armada con puntos, como los que la cámara detecta en tu mano. La voz de Axel es cercana, clara y concreta. Los títulos usan Bricolage Grotesque y los textos Atkinson Hyperlegible, diseñada para leerse mejor.</p>
-<div class="sw">
-<div style="background:#17133F;color:#fff">Noche<br>#17133F</div>
-<div style="background:#4B3DF0;color:#fff">Índigo gesto<br>#4B3DF0</div>
-<div style="background:#FF6B4A;color:#17133F">Coral contacto<br>#FF6B4A</div>
-<div style="background:#F3F2FF;color:#17133F">Bruma<br>#F3F2FF</div>
-</div>
 </main>
-<footer>Axel. Software libre con licencia MIT.</footer>
+<footer><p>Creado por <b>Salasinformation</b><br>Contacto: <a href="mailto:salasvalentino2@gmail.com">salasvalentino2@gmail.com</a></p>
+<p><small>© 2026 Salasinformation. Código publicado bajo licencia MIT.</small></p></footer>
 <script>
 const B=[[105,240],[115,170],[150,160],[183,170],[212,188]];
 const O=[[45,180],[95,55],[150,35],[200,55],[250,100]],C=[[140,205],[120,200],[150,195],[180,200],[207,212]];
 const mix=(up,over={})=>C.map((c,i)=>over[i]||(up.includes(i)?O[i]:c));
+const P=(o)=>mix([],o),open=O,point=mix([1]),two=mix([1,2]);
+const on={opacity:1},hit={background:'#FF6B4A88'};
+// nombre, dedos, qué hacer, qué pasa, dedos activos, pose A, pose B, pantalla A, pantalla B
 const G=[
-['Cursor','Levantá solo el índice para mover el cursor.',mix([1])],
-['Clic','Tocá el índice con el pulgar, con los otros dedos estirados.',mix([2,3,4],{0:[88,130],1:[88,130]})],
-['Doble clic','Tocá el dedo medio con el pulgar.',mix([1,3,4],{0:[128,120],2:[128,120]})],
-['Arrastrar','Uní pulgar, índice y medio. Abrí los dedos para soltar.',mix([],{0:[125,110],1:[125,110],2:[125,110]})],
-['Scroll','Levantá índice y medio y mové la mano arriba o abajo.',mix([1,2])],
-['Zoom','Separá o juntá el pulgar y el índice.',mix([1],{0:[45,180]})],
-['Abrir','Pasá de puño a mano abierta.',O],
-['Cerrar','Pasá de mano abierta a puño y mantenelo.',C]];
-const svg=document.getElementById('hand'),chips=document.getElementById('chips');
-let cur=O.map(p=>[...p]),raf;
-function draw(){let l='',d='';cur.forEach((t,i)=>{const b=B[i],m=[(b[0]+t[0])/2+(i?0:-12),(b[1]+t[1])/2];l+=`<polyline points="150,285 ${b} ${m} ${t}"/>`;[b,m,t].forEach((p,j)=>d+=`<circle cx="${p[0]}" cy="${p[1]}" r="${j==2?9:6}" fill="${j==2?'#FF6B4A':'var(--accent)'}"/>`)});
-svg.innerHTML=`<g fill="none" stroke="var(--accent)" stroke-width="5" stroke-linejoin="round">${l}</g>${d}<circle cx="150" cy="285" r="10" fill="var(--accent)"/>`}
-function show(n){const to=G[n][2],from=cur.map(p=>[...p]),dur=matchMedia('(prefers-reduced-motion:reduce)').matches?1:350;let s;cancelAnimationFrame(raf);
-document.getElementById('what').textContent=G[n][1];
+['Cursor','Índice','Levantá solo el índice y movelo.','El cursor sigue tu dedo.',[1],point,point.map((p,i)=>i==1?[145,60]:p),{},{cur:{left:'80px',top:'25px'}}],
+['Clic','Pulgar + índice','Juntá las dos puntas, con los otros dedos estirados.','Se selecciona lo que señalás.',[0,1],open,mix([2,3,4],{0:[88,130],1:[88,130]}),{cur:{left:'60px',top:'60px'}},{cur:{left:'60px',top:'60px'},ico:hit}],
+['Doble clic','Pulgar + medio','Tocá el dedo medio con el pulgar.','Se abre la carpeta.',[0,2],open,mix([1,3,4],{0:[128,120],2:[128,120]}),{cur:{left:'60px',top:'60px'}},{cur:{left:'60px',top:'60px'},win:on}],
+['Arrastrar','Pulgar + índice + medio','Juntá las tres puntas y mové la mano. Abrí para soltar.','La carpeta se mueve con vos.',[0,1,2],open,mix([],{0:[125,110],1:[125,110],2:[125,110]}),{cur:{left:'60px',top:'60px'}},{cur:{left:'190px',top:'70px'},ico:{left:'160px',top:'40px'}}],
+['Scroll','Índice + medio','Levantalos y mové la mano arriba o abajo.','La página se desplaza.',[1,2],two,two.map((p,i)=>i==1||i==2?[p[0],p[1]+50]:p),{win:on},{win:on,line:{transform:'translateY(-30px)'}}],
+['Zoom','Pulgar + índice','Separalos o juntalos.','El contenido se agranda o se achica.',[0,1],mix([1],{0:[88,130],1:[92,125]}),mix([1],{0:[45,180]}),{win:on},{win:{opacity:1,left:'20px',width:'230px',height:'105px'}}],
+['Abrir','Toda la mano','Pasá de puño a mano abierta.','Aparece la ventana.',[0,1,2,3,4],C,O,{},{win:on}],
+['Cerrar','Toda la mano','Pasá de mano abierta a puño y mantenelo.','La ventana se cierra.',[0,1,2,3,4],O,C,{win:on},{}]];
+const $=id=>document.getElementById(id),svg=$('hand'),chips=$('chips');
+let cur=O.map(p=>[...p]),raf,timer,act=[];
+function draw(){let h='<path d="M150 292L100 240L115 175L150 162L185 172L212 190L200 260Z" fill="var(--accent)" stroke="var(--accent)" stroke-width="28" stroke-linejoin="round"/>';
+cur.forEach((t,i)=>{const b=B[i],c=act.includes(i)?'#FF6B4A':'var(--accent)',dx=t[0]-b[0],dy=t[1]-b[1],bend=Math.max(0,1-Math.hypot(dx,dy)/110)*28;
+const j=[b,[b[0]+dx*.45,b[1]+dy*.45-bend],[b[0]+dx*.75,b[1]+dy*.75-bend*.7],t];
+[34,29,25].forEach((w,n)=>h+=`<path d="M${j[n]}L${j[n+1]}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" fill="none"/>`);
+h+=`<circle cx="${t[0]}" cy="${t[1]}" r="6" fill="#fff" opacity=".45"/>`});svg.innerHTML=h}
+function tween(to){const from=cur.map(p=>[...p]);let s;cancelAnimationFrame(raf);raf=requestAnimationFrame(function step(t){s??=t;
+cur=from.map((p,i)=>{const k=Math.max(0,Math.min(1,(t-s-i*45)/550)),e=k<.5?2*k*k:1-(2-2*k)**2/2;return p.map((v,j)=>v+(to[i][j]-v)*e)});draw();if(t-s<750)raf=requestAnimationFrame(step)})}
+function screen(o){const set=(el,v)=>{el.removeAttribute('style');Object.assign(el.style,v||{})};set($('cur'),o.cur);set($('ico'),o.ico);set($('win'),o.win);$('win').querySelectorAll('i').forEach(l=>set(l,o.line))}
+function show(n){const g=G[n];clearInterval(timer);act=g[4];$('fing').textContent='Usás: '+g[1];$('what').textContent=g[2];$('res').textContent='→ '+g[3];
 [...chips.children].forEach((b,i)=>b.setAttribute('aria-pressed',i==n));
-raf=requestAnimationFrame(function step(t){s??=t;const k=Math.min(1,(t-s)/dur);cur=from.map((p,i)=>p.map((v,j)=>v+(to[i][j]-v)*k));draw();if(k<1)raf=requestAnimationFrame(step)})}
+let f=0;const go=()=>{tween(g[5+f]);screen(g[7+f]);f^=1};go();timer=setInterval(go,1400)}
 G.forEach((g,i)=>{const b=document.createElement('button');b.textContent=g[0];b.onclick=()=>show(i);chips.append(b)});
-draw();show(1);
+show(1);
 document.getElementById('idea').oninput=e=>{document.getElementById('send').href='https://github.com/salas233/axel-1.0-/issues/new?title='+encodeURIComponent('Idea para Axel')+'&body='+encodeURIComponent(e.target.value)};
 </script>
 </body>
